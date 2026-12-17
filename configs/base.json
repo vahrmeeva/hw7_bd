@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "results_dir": "results",
+  "paths": {
+    "ratings": "data/ml-20m/ratings.csv",
+    "movies": "data/ml-20m/movies.csv",
+    "splits": "data/splits"
+  },
+  "spark": {
+    "app_name": "hw7_bd",
+    "master": "local[8]",
+    "driver_memory": "7g",
+    "shuffle_partitions": 64
+  },
+  "split": {"train_pct": 70, "valid_pct": 85},
+  "relevance_threshold": 4.0,
+  "k": 10
+}
