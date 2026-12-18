@@ -1,0 +1,272 @@
+{
+  "selected": {
+    "run_id": "s2_r128_l0.05_i20",
+    "rank": 128,
+    "regParam": 0.05,
+    "maxIter": 20
+  },
+  "test_rating_metrics": {
+    "rows_total": 3065347,
+    "rows_with_prediction": 3055865,
+    "rows_dropped": 9482,
+    "dropped_share": 0.00309328764410685,
+    "rmse": 0.8231359877639871,
+    "mae": 0.6342133562324817,
+    "transform_seconds": 18.71779419699999
+  },
+  "systems": {
+    "ALS": {
+      "n_users_part": 138493,
+      "n_eval_users": 134000,
+      "users_without_relevant": 4493,
+      "p_at_10": 0.012657462686567188,
+      "r_at_10": 0.019890039196548116,
+      "map_at_10": 0.007061359322059392,
+      "p_at_10_all_users": 0.012246828359556101,
+      "coverage_users": {
+        "numerator": 134000,
+        "denominator": 134000,
+        "value": 1.0
+      },
+      "coverage_lists": {
+        "numerator": 134000,
+        "denominator": 134000,
+        "value": 1.0
+      },
+      "coverage_catalog": {
+        "numerator": 8046,
+        "denominator": 20668,
+        "value": 0.38929746467969806
+      },
+      "groups": {
+        "sufficient": {
+          "applicable": true,
+          "n_eval_users": 112127,
+          "p_at_10": 0.013455278389683151,
+          "r_at_10": 0.017799298286800783,
+          "map_at_10": 0.006466505959369491,
+          "coverage_users": 1.0,
+          "coverage_lists": 1.0
+        },
+        "rare": {
+          "applicable": true,
+          "n_eval_users": 21873,
+          "p_at_10": 0.00856764046998583,
+          "r_at_10": 0.030607750803883033,
+          "map_at_10": 0.010110740888297694,
+          "coverage_users": 1.0,
+          "coverage_lists": 1.0
+        },
+        "cold_start": {
+          "applicable": false,
+          "n_eval_users": 0,
+          "p_at_10": 0.0,
+          "r_at_10": 0.0,
+          "map_at_10": 0.0,
+          "coverage_users": 0.0,
+          "coverage_lists": 0.0
+        }
+      },
+      "first10_seconds_all_users": 136.46936332399997,
+      "first10_ms_per_user": 0.9853881663621986,
+      "list_rows": 1384930
+    },
+    "Популярность": {
+      "n_users_part": 138493,
+      "n_eval_users": 134000,
+      "users_without_relevant": 4493,
+      "p_at_10": 0.038702985074626856,
+      "r_at_10": 0.05361746377353155,
+      "map_at_10": 0.026300042562837772,
+      "p_at_10_all_users": 0.03744738001198616,
+      "coverage_users": {
+        "numerator": 134000,
+        "denominator": 134000,
+        "value": 1.0
+      },
+      "coverage_lists": {
+        "numerator": 134000,
+        "denominator": 134000,
+        "value": 1.0
+      },
+      "coverage_catalog": {
+        "numerator": 313,
+        "denominator": 20668,
+        "value": 0.015144184246177667
+      },
+      "groups": {
+        "sufficient": {
+          "applicable": true,
+          "n_eval_users": 112127,
+          "p_at_10": 0.04147083218136587,
+          "r_at_10": 0.04645066289998449,
+          "map_at_10": 0.02482214938325695,
+          "coverage_users": 1.0,
+          "coverage_lists": 1.0
+        },
+        "rare": {
+          "applicable": true,
+          "n_eval_users": 21873,
+          "p_at_10": 0.024514241302061878,
+          "r_at_10": 0.09035645163748304,
+          "map_at_10": 0.03387612853855481,
+          "coverage_users": 1.0,
+          "coverage_lists": 1.0
+        },
+        "cold_start": {
+          "applicable": false,
+          "n_eval_users": 0,
+          "p_at_10": 0.0,
+          "r_at_10": 0.0,
+          "map_at_10": 0.0,
+          "coverage_users": 0.0,
+          "coverage_lists": 0.0
+        }
+      },
+      "first10_seconds_all_users": 50.71656822299997,
+      "first10_ms_per_user": 0.36620311656906823,
+      "list_rows": 1384930
+    },
+    "ALS с резервной стратегией": {
+      "n_users_part": 138493,
+      "n_eval_users": 134000,
+      "users_without_relevant": 4493,
+      "p_at_10": 0.012657462686567188,
+      "r_at_10": 0.019890039196548116,
+      "map_at_10": 0.007061359322059392,
+      "p_at_10_all_users": 0.012246828359556101,
+      "coverage_users": {
+        "numerator": 134000,
+        "denominator": 134000,
+        "value": 1.0
+      },
+      "coverage_lists": {
+        "numerator": 134000,
+        "denominator": 134000,
+        "value": 1.0
+      },
+      "coverage_catalog": {
+        "numerator": 8046,
+        "denominator": 20668,
+        "value": 0.38929746467969806
+      },
+      "groups": {
+        "sufficient": {
+          "applicable": true,
+          "n_eval_users": 112127,
+          "p_at_10": 0.013455278389683151,
+          "r_at_10": 0.017799298286800783,
+          "map_at_10": 0.006466505959369491,
+          "coverage_users": 1.0,
+          "coverage_lists": 1.0
+        },
+        "rare": {
+          "applicable": true,
+          "n_eval_users": 21873,
+          "p_at_10": 0.00856764046998583,
+          "r_at_10": 0.030607750803883033,
+          "map_at_10": 0.010110740888297694,
+          "coverage_users": 1.0,
+          "coverage_lists": 1.0
+        },
+        "cold_start": {
+          "applicable": false,
+          "n_eval_users": 0,
+          "p_at_10": 0.0,
+          "r_at_10": 0.0,
+          "map_at_10": 0.0,
+          "coverage_users": 0.0,
+          "coverage_lists": 0.0
+        }
+      },
+      "first10_seconds_all_users": 170.40569064099998,
+      "first10_ms_per_user": 1.2304281851140488,
+      "list_rows": 1384930
+    },
+    "Новый пользователь (симуляция: глобальный топ без истории)": {
+      "n_users_part": 138493,
+      "n_eval_users": 134000,
+      "users_without_relevant": 4493,
+      "p_at_10": 0.023884328358209087,
+      "r_at_10": 0.03928130620611843,
+      "map_at_10": 0.015665550914879513,
+      "p_at_10_all_users": 0.02310947123681354,
+      "coverage_users": {
+        "numerator": 134000,
+        "denominator": 134000,
+        "value": 1.0
+      },
+      "coverage_lists": {
+        "numerator": 134000,
+        "denominator": 134000,
+        "value": 1.0
+      },
+      "coverage_catalog": {
+        "numerator": 10,
+        "denominator": 20668,
+        "value": 0.00048383975227404683
+      },
+      "groups": {
+        "sufficient": {
+          "applicable": true,
+          "n_eval_users": 112127,
+          "p_at_10": 0.02421896599391772,
+          "r_at_10": 0.03105313645794383,
+          "map_at_10": 0.01353129131872237,
+          "coverage_users": 1.0,
+          "coverage_lists": 1.0
+        },
+        "rare": {
+          "applicable": true,
+          "n_eval_users": 21873,
+          "p_at_10": 0.022168884012252536,
+          "r_at_10": 0.08146116216339781,
+          "map_at_10": 0.02660635125037584,
+          "coverage_users": 1.0,
+          "coverage_lists": 1.0
+        },
+        "cold_start": {
+          "applicable": false,
+          "n_eval_users": 0,
+          "p_at_10": 0.0,
+          "r_at_10": 0.0,
+          "map_at_10": 0.0,
+          "coverage_users": 0.0,
+          "coverage_lists": 0.0
+        }
+      },
+      "first10_seconds_all_users": 0.3644382500000347,
+      "first10_ms_per_user": 0.002631456102474744,
+      "list_rows": 1384930
+    }
+  },
+  "latency": {
+    "known_user_seconds": [
+      8.601696201999971,
+      7.653408778000085,
+      6.996502168000006,
+      6.500825737000014,
+      6.734805011000049
+    ],
+    "known_user_median_seconds": 6.996502168000006,
+    "unknown_user_seconds": 7.017974182999978,
+    "unknown_user_list_len": 10
+  },
+  "definitions": {
+    "relevant": "фильм с rating >= 4.0 в оцениваемой части",
+    "eval_users_U": "пользователи части, у которых есть хотя бы один релевантный фильм",
+    "P@10": "среднее по U от hits/10 (знаменатель всегда 10)",
+    "R@10": "среднее по U от hits/|rel|",
+    "MAP@10": "среднее по U от (1/min(|rel|,10)) * sum_k P@k * rel_k",
+    "coverage_users": "доля U, у которых список непуст",
+    "coverage_lists": "доля U, у которых в списке 10 фильмов",
+    "coverage_catalog": "фильмы хотя бы в одном списке пользователей U / фильмы с рейтингом в обучающей части",
+    "RMSE/MAE": "по строкам теста, для которых ALS дал прогноз; dropped_share = доля строк, отброшенных coldStartStrategy"
+  },
+  "groups_rule": {
+    "rare_history_train_ratings_lt": 20,
+    "sufficient_history_train_ratings_ge": 20,
+    "cold_start": "в обучающей части нет ни одного рейтинга пользователя"
+  },
+  "smoke": false
+}

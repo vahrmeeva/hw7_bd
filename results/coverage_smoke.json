@@ -1,0 +1,106 @@
+{
+  "ALS": {
+    "coverage_users": {
+      "numerator": 2676,
+      "denominator": 2676,
+      "value": 1.0
+    },
+    "coverage_lists": {
+      "numerator": 2676,
+      "denominator": 2676,
+      "value": 1.0
+    },
+    "coverage_catalog": {
+      "numerator": 308,
+      "denominator": 9174,
+      "value": 0.03357314148681055
+    },
+    "n_eval_users": 2676,
+    "users_without_relevant": 93,
+    "n_users_part": 2769
+  },
+  "Популярность": {
+    "coverage_users": {
+      "numerator": 2676,
+      "denominator": 2676,
+      "value": 1.0
+    },
+    "coverage_lists": {
+      "numerator": 2676,
+      "denominator": 2676,
+      "value": 1.0
+    },
+    "coverage_catalog": {
+      "numerator": 112,
+      "denominator": 9174,
+      "value": 0.012208415086112928
+    },
+    "n_eval_users": 2676,
+    "users_without_relevant": 93,
+    "n_users_part": 2769
+  },
+  "ALS с резервной стратегией": {
+    "coverage_users": {
+      "numerator": 2676,
+      "denominator": 2676,
+      "value": 1.0
+    },
+    "coverage_lists": {
+      "numerator": 2676,
+      "denominator": 2676,
+      "value": 1.0
+    },
+    "coverage_catalog": {
+      "numerator": 308,
+      "denominator": 9174,
+      "value": 0.03357314148681055
+    },
+    "n_eval_users": 2676,
+    "users_without_relevant": 93,
+    "n_users_part": 2769
+  },
+  "Новый пользователь (симуляция: глобальный топ без истории)": {
+    "coverage_users": {
+      "numerator": 2676,
+      "denominator": 2676,
+      "value": 1.0
+    },
+    "coverage_lists": {
+      "numerator": 2676,
+      "denominator": 2676,
+      "value": 1.0
+    },
+    "coverage_catalog": {
+      "numerator": 10,
+      "denominator": 9174,
+      "value": 0.0010900370612600828
+    },
+    "n_eval_users": 2676,
+    "users_without_relevant": 93,
+    "n_users_part": 2769
+  },
+  "ALS_short_lists": {
+    "users_test_total": 2769,
+    "users_lt10_candidates": 0,
+    "users_zero_candidates": 0
+  },
+  "top10_parquet": {
+    "columns": [
+      "userId",
+      "movieId",
+      "rank",
+      "score",
+      "source"
+    ],
+    "rows": 27690,
+    "users": 2769,
+    "users_with_10": 2769,
+    "users_lt10": 0,
+    "rank_min": 1,
+    "rank_max": 10,
+    "users_with_repeated_ranks": 0,
+    "source_counts": {
+      "als": 27690
+    }
+  }
+}
