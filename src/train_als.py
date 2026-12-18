@@ -1,19 +1,25 @@
 """Шаг 3. Подбор ALS на проверочной части: полная таблица запусков.
 
-    python -u -m src.train_als --smoke        # проверка конвейера на выборке пользователей
-    nohup python -u -m src.train_als > results/raw/als_tuning.log 2>&1 &
+    python -u -m src.train_als --smoke        # проверка конвейера на 2% пользователей
+    python -u -m src.train_als --one          # один невыполненный запуск серии (отдельный процесс)
+    python -u -m src.train_als                # вся серия в одном процессе
+    python -u -m src.train_als --select-only  # выбор конфигурации по готовой таблице
 
 Читаются только обучающая и проверочная части (тестовая часть не загружается).
 Этап 1: rank x regParam при maxIter=10. Этап 2: maxIter=20 для двух лучших комбинаций этапа 1.
 Результат: results/raw_measurements.csv (строка на запуск), results/raw/tuning/<run_id>.json,
-results/selected_config.json (выбор по правилу из configs/plan.json, фиксируется до оценки на test).
-Запуск можно повторять: успешно завершённые конфигурации пропускаются.
+results/raw/failed_attempts.csv (все сбои), results/selected_config.json.
+
+selected_config.json создаётся только когда выполнены ВСЕ запуски плана; при сбое серия
+останавливается. Запуск можно повторять: успешно выполненные конфигурации пропускаются.
+Коды выхода: 0 штатно, 1 сбой запуска или серия не завершена, 3 вся серия выполнена (режим --one).
 """
 import argparse
 import csv
 import json
 import os
 import time
+from datetime import datetime
 
 from pyspark.ml.recommendation import ALS
 from pyspark.sql import functions as F
@@ -42,12 +48,21 @@ def read_rows(path):
         return list(csv.DictReader(f))
 
 
+def log_failure(res, row):
+    """Дописывает сбой в results/raw/failed_attempts.csv (сырой журнал всех попыток)."""
+    path = res / "raw" / "failed_attempts.csv"
+    rows = read_rows(path)
+    rows.append({"time": datetime.now().isoformat(timespec="seconds"),
+                 "run_id": row.get("run_id"), "status": row.get("status")})
+    write_csv(rows, path)
+
+
 def cost_s(r):
     return float(r["fit_seconds"]) + float(r["transform_seconds"]) + float(r["recommend_seconds"])
 
 
 def top_combos(rows, n):
-    """Две (n) лучшие комбинации (rank, regParam) этапа 1 по P@10 на valid; при равенстве меньшее время."""
+    """n лучших комбинаций (rank, regParam) этапа 1 по P@10 на valid; при равенстве меньшее время."""
     s1 = [r for r in rows if str(r["stage"]) == "1" and r["status"] == "ok"]
     s1.sort(key=lambda r: (-float(r["valid_p_at_10"]), cost_s(r)))
     out = []
@@ -86,6 +101,23 @@ def select_config(rows, rule):
                    "valid_coverage_lists": float(r["valid_coverage_lists"]),
                    "valid_rmse": float(r["valid_rmse"]), "cost_seconds": round(cost_s(r), 1)} for r in ok],
     }
+
+
+def planned_runs(plan, rows):
+    """План серии: этап 1; когда он выполнен полностью, добавляется этап 2 (две лучшие комбинации)."""
+    s1, s2 = plan["als"]["stage1"], plan["als"]["stage2"]
+    runs = [(1, r, g, s1["maxIter"]) for r in s1["rank"] for g in s1["regParam"]]
+
+    def rid(t):
+        return f"s{t[0]}_r{t[1]}_l{t[2]}_i{t[3]}"
+
+    def ok(t):
+        return any(x["run_id"] == rid(t) and x["status"] == "ok" for x in rows)
+
+    if all(ok(t) for t in runs):
+        runs = runs + [(2, r, g, s2["maxIter"])
+                       for r, g in top_combos(rows, s2["top_combinations_from_stage1"])]
+    return runs, rid, ok
 
 
 def run_one(spark, train, valid, valid_users, catalog_size, cfg, plan, run_id, stage, rank, reg,
@@ -149,9 +181,9 @@ def main():
     ap.add_argument("--config", default=None)
     ap.add_argument("--plan", default="configs/plan.json")
     ap.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE")
-    ap.add_argument("--stage", choices=["1", "2", "all"], default="all")
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--select-only", action="store_true")
+    ap.add_argument("--one", action="store_true", help="выполнить только первый невыполненный запуск")
     args = ap.parse_args()
 
     cfg = apply_overrides(load_config(args.config), args.set)
@@ -164,11 +196,23 @@ def main():
     models_dir.mkdir(parents=True, exist_ok=True)
     rows = read_rows(raw_csv)
 
-    if args.select_only:
+    def all_done():
+        runs, _, ok = planned_runs(plan, rows)
+        return all(ok(t) for t in runs)
+
+    def finish_selection():
+        runs, rid, ok = planned_runs(plan, rows)
+        pending = [rid(t) for t in runs if not ok(t)]
+        if pending:
+            raise SystemExit("серия не завершена, выбор невозможен: " + ", ".join(pending))
         sel = select_config(rows, plan["selection_rule"])
         save_json(sel, res / "selected_config.json")
-        print(json.dumps(sel["chosen"], ensure_ascii=False))
-        return
+        print("\nВЫБРАНА КОНФИГУРАЦИЯ:", sel["chosen"], "|", sel["coverage_filter_note"], flush=True)
+
+    # серия уже выполнена или нужен только выбор: Spark не поднимаем
+    if not args.smoke and (args.select_only or all_done()):
+        finish_selection()
+        raise SystemExit(3 if args.one else 0)
 
     spark = get_spark(cfg)
     sc = spark.sparkContext
@@ -183,46 +227,52 @@ def main():
     thr = cfg["relevance_threshold"]
     valid_users = valid.where(F.col("rating") >= thr).select("userId").distinct().cache()
     catalog_size = train.select("movieId").distinct().count()
-    print(f"train={train.count()} valid={valid.count()} eval_users={valid_users.count()} "
-          f"catalog={catalog_size}", flush=True)
+    print(f"[{datetime.now():%H:%M:%S}] train={train.count()} valid={valid.count()} "
+          f"eval_users={valid_users.count()} catalog={catalog_size}", flush=True)
     save_json(cfg, tuning_dir / "config_effective.json")
     save_json(env_info(spark), tuning_dir / "env.json")
 
     def execute(stage, rank, reg, it):
         run_id = f"s{stage}_r{rank}_l{reg}_i{it}"
-        if any(r["run_id"] == run_id and r["status"] == "ok" for r in rows):
-            print("пропуск (уже выполнено):", run_id, flush=True)
-            return
-        print(f"\n=== {run_id} ===", flush=True)
+        print(f"\n=== {run_id} [{datetime.now():%H:%M:%S}] ===", flush=True)
         try:
             row = run_one(spark, train, valid, valid_users, catalog_size, cfg, plan, run_id, stage,
                           rank, reg, it, models_dir, tuning_dir)
-        except Exception as e:  # ошибка одного запуска не должна останавливать серию
+        except Exception as e:  # причина сохраняется в таблице запусков и в журнале сбоев
             row = {"run_id": run_id, "stage": str(stage), "rank": rank, "regParam": reg, "maxIter": it,
                    "status": f"failed: {type(e).__name__}: {str(e)[:200]}"}
+            if not args.smoke:
+                log_failure(res, row)
         rows[:] = [r for r in rows if r["run_id"] != run_id] + [row]
         write_csv(rows, raw_csv)
         print({k: row.get(k) for k in ("status", "fit_seconds", "transform_seconds", "recommend_seconds",
                                       "valid_rmse", "valid_p_at_10", "valid_r_at_10", "valid_map_at_10",
                                       "valid_coverage_users", "valid_coverage_lists")}, flush=True)
+        return row
 
     if args.smoke:
         execute("smoke", 8, 0.1, 2)
         spark.stop()
         return
 
-    s1, s2 = plan["als"]["stage1"], plan["als"]["stage2"]
-    if args.stage in ("1", "all"):
-        for rank in s1["rank"]:
-            for reg in s1["regParam"]:
-                execute(1, rank, reg, s1["maxIter"])
-    if args.stage in ("2", "all"):
-        for rank, reg in top_combos(rows, s2["top_combinations_from_stage1"]):
-            execute(2, rank, reg, s2["maxIter"])
-        sel = select_config(rows, plan["selection_rule"])
-        save_json(sel, res / "selected_config.json")
-        print("\nВЫБРАНА КОНФИГУРАЦИЯ:", sel["chosen"], "|", sel["coverage_filter_note"], flush=True)
+    while True:
+        runs, rid, ok = planned_runs(plan, rows)
+        pending = [t for t in runs if not ok(t)]
+        if not pending:
+            break
+        row = execute(*pending[0])
+        if row["status"] != "ok":
+            print("ЗАПУСК НЕ УДАЛСЯ, серия остановлена:", row["status"], flush=True)
+            try:
+                spark.stop()
+            except Exception:
+                pass
+            raise SystemExit(1)
+        if args.one:
+            break
     spark.stop()
+    if all_done():
+        finish_selection()
 
 
 if __name__ == "__main__":

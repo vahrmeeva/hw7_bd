@@ -1,0 +1,76 @@
+{
+  "row": {
+    "run_id": "s1_r64_l0.05_i10",
+    "stage": "1",
+    "rank": 64,
+    "regParam": 0.05,
+    "maxIter": 10,
+    "seed": 42,
+    "implicitPrefs": false,
+    "coldStartStrategy": "drop",
+    "numUserBlocks": 16,
+    "numItemBlocks": 16,
+    "status": "ok",
+    "fit_seconds": 146.34,
+    "transform_seconds": 11.12,
+    "recommend_seconds": 187.5,
+    "valid_rmse": 0.8042141902573761,
+    "valid_mae": 0.6233934174491647,
+    "valid_rows": 2995066,
+    "valid_rows_dropped": 3042,
+    "valid_dropped_share": 0.0010156704393158615,
+    "valid_p_at_10": 0.004853858686267287,
+    "valid_r_at_10": 0.009955363955539115,
+    "valid_map_at_10": 0.002655479378062038,
+    "valid_p_at_10_all_users": 0.004668105969254755,
+    "valid_coverage_users": 1.0,
+    "valid_coverage_lists": 1.0,
+    "valid_coverage_catalog": 0.3894426166053803,
+    "valid_n_eval_users": 133193,
+    "valid_users_without_relevant": 5300,
+    "users_lt10_candidates": 0,
+    "users_zero_candidates": 0,
+    "user_factor_rows": 138493,
+    "item_factor_rows": 20668,
+    "factor_dim": 64,
+    "user_factors_bytes": 35454208,
+    "item_factors_bytes": 5291008,
+    "factors_disk_mb": 39.83,
+    "spark_master": "local[8]",
+    "driver_memory": "7g"
+  },
+  "rating_metrics": {
+    "rows_total": 2995066,
+    "rows_with_prediction": 2992024,
+    "rows_dropped": 3042,
+    "dropped_share": 0.0010156704393158615,
+    "rmse": 0.8042141902573761,
+    "mae": 0.6233934174491647,
+    "transform_seconds": 11.120130594001239
+  },
+  "ranking_metrics": {
+    "n_users_part": 138493,
+    "n_eval_users": 133193,
+    "users_without_relevant": 5300,
+    "p_at_10": 0.004853858686267287,
+    "r_at_10": 0.009955363955539115,
+    "map_at_10": 0.002655479378062038,
+    "p_at_10_all_users": 0.004668105969254755,
+    "coverage_users": {
+      "numerator": 133193,
+      "denominator": 133193,
+      "value": 1.0
+    },
+    "coverage_lists": {
+      "numerator": 133193,
+      "denominator": 133193,
+      "value": 1.0
+    },
+    "coverage_catalog": {
+      "numerator": 8049,
+      "denominator": 20668,
+      "value": 0.3894426166053803
+    }
+  },
+  "factor_size_definition": "строки факторов * rank * 4 байта (float32); factors_disk_mb сумма файлов userFactors и itemFactors сохранённой модели"
+}

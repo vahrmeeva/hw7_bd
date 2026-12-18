@@ -1,0 +1,92 @@
+{
+  "chosen": {
+    "run_id": "s2_r128_l0.05_i20",
+    "rank": 128,
+    "regParam": 0.05,
+    "maxIter": 20
+  },
+  "rule": {
+    "metric": "P@10 на проверочной части",
+    "min_list_coverage": 0.95,
+    "p_at_10_relative_tolerance": 0.01,
+    "steps": [
+      "оставить конфигурации с долей полных списков (покрытие списков) на valid не ниже min_list_coverage",
+      "взять максимальный P@10 среди оставшихся",
+      "среди конфигураций с P@10 не ниже 0.99 от максимума выбрать с минимальным fit_seconds + transform_seconds + recommend_seconds; далее меньший rank"
+    ],
+    "if_no_config_passes_coverage": "выбрать конфигурации с максимальным покрытием списков и далее применить те же шаги"
+  },
+  "coverage_filter_note": "прошли порог покрытия списков",
+  "best_valid_p_at_10_among_passing": 0.015248549097925623,
+  "passing": [
+    "s1_r32_l0.05_i10",
+    "s1_r32_l0.1_i10",
+    "s1_r64_l0.05_i10",
+    "s1_r64_l0.1_i10",
+    "s1_r128_l0.05_i10",
+    "s1_r128_l0.1_i10",
+    "s2_r128_l0.05_i20",
+    "s2_r64_l0.05_i20"
+  ],
+  "within_tolerance_of_best": [
+    "s2_r128_l0.05_i20"
+  ],
+  "table": [
+    {
+      "run_id": "s1_r32_l0.05_i10",
+      "valid_p_at_10": 0.0013964697844481321,
+      "valid_coverage_lists": 1.0,
+      "valid_rmse": 0.8031687645889273,
+      "cost_seconds": 453.4
+    },
+    {
+      "run_id": "s1_r32_l0.1_i10",
+      "valid_p_at_10": 1.126185310038816e-05,
+      "valid_coverage_lists": 1.0,
+      "valid_rmse": 0.8122258566704526,
+      "cost_seconds": 308.2
+    },
+    {
+      "run_id": "s1_r64_l0.05_i10",
+      "valid_p_at_10": 0.004853858686267287,
+      "valid_coverage_lists": 1.0,
+      "valid_rmse": 0.8042141902573761,
+      "cost_seconds": 345.0
+    },
+    {
+      "run_id": "s1_r64_l0.1_i10",
+      "valid_p_at_10": 1.2763433513773249e-05,
+      "valid_coverage_lists": 1.0,
+      "valid_rmse": 0.8128373777273195,
+      "cost_seconds": 452.7
+    },
+    {
+      "run_id": "s1_r128_l0.05_i10",
+      "valid_p_at_10": 0.008811273865743692,
+      "valid_coverage_lists": 1.0,
+      "valid_rmse": 0.8065555689091999,
+      "cost_seconds": 862.1
+    },
+    {
+      "run_id": "s1_r128_l0.1_i10",
+      "valid_p_at_10": 1.2763433513773249e-05,
+      "valid_coverage_lists": 1.0,
+      "valid_rmse": 0.8136904965293662,
+      "cost_seconds": 781.4
+    },
+    {
+      "run_id": "s2_r128_l0.05_i20",
+      "valid_p_at_10": 0.015248549097925623,
+      "valid_coverage_lists": 1.0,
+      "valid_rmse": 0.791340785910008,
+      "cost_seconds": 1088.2
+    },
+    {
+      "run_id": "s2_r64_l0.05_i20",
+      "valid_p_at_10": 0.009010233270517216,
+      "valid_coverage_lists": 1.0,
+      "valid_rmse": 0.7916661547682717,
+      "cost_seconds": 478.6
+    }
+  ]
+}
