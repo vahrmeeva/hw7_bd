@@ -1,0 +1,427 @@
+{
+  "selected": {
+    "run_id": "s2_r128_l0.05_i20",
+    "rank": 128,
+    "regParam": 0.05,
+    "maxIter": 20
+  },
+  "popularity_profile": {
+    "ALS (top10.parquet, source=als)": {
+      "rows": 1384930,
+      "distinct_movies": 8214,
+      "n_ratings_p10_p50_p90_by_rows": [
+        1.0,
+        14.0,
+        23772.0
+      ],
+      "median_n_ratings_distinct_movies": 122.0,
+      "share_rows_by_train_ratings_bucket": {
+        "нет в обучении": 0.0,
+        "<50": 0.6179106525239543,
+        "50-499": 0.12203577076097709,
+        ">=500": 0.2600535767150686
+      }
+    },
+    "Популярность (top-10 без просмотренных)": {
+      "rows": 1384930,
+      "distinct_movies": 313,
+      "n_ratings_p10_p50_p90_by_rows": [
+        37040.0,
+        42284.0,
+        54646.0
+      ],
+      "median_n_ratings_distinct_movies": 15138.0,
+      "share_rows_by_train_ratings_bucket": {
+        "нет в обучении": 0.0,
+        "<50": 0.0,
+        "50-499": 0.0,
+        ">=500": 1.0
+      }
+    },
+    "Релевантные оценки теста (rating >= 4)": {
+      "rows": 1459620,
+      "distinct_movies": 17622,
+      "n_ratings_p10_p50_p90_by_rows": [
+        339.0,
+        4803.0,
+        23502.0
+      ],
+      "median_n_ratings_distinct_movies": 62.0,
+      "share_rows_by_train_ratings_bucket": {
+        "нет в обучении": 0.0014490072758663213,
+        "<50": 0.022210575355229443,
+        "50-499": 0.1077013195215193,
+        ">=500": 0.8686390978473849
+      }
+    }
+  },
+  "fallback_demo": {
+    "sample_users": 5000,
+    "overgenerate": 12,
+    "users_lt10_candidates": 2637,
+    "users_zero_candidates": 1,
+    "als_only": {
+      "n_eval_users": 4825,
+      "p_at_10": 0.010362694300518135,
+      "r_at_10": 0.016741598640804642,
+      "map_at_10": 0.006180290222018571,
+      "coverage_users": 0.9997927461139896,
+      "coverage_lists": 0.4719170984455959
+    },
+    "als_with_fallback": {
+      "n_eval_users": 4825,
+      "p_at_10": 0.0175958549222798,
+      "r_at_10": 0.026175647851124126,
+      "map_at_10": 0.007867216262824453,
+      "coverage_users": 1.0,
+      "coverage_lists": 1.0
+    },
+    "example": {
+      "userId": 10575,
+      "als_only": [],
+      "with_fallback": [
+        [
+          296,
+          1,
+          57310.0,
+          "popularity"
+        ],
+        [
+          356,
+          2,
+          54646.0,
+          "popularity"
+        ],
+        [
+          318,
+          3,
+          53402.0,
+          "popularity"
+        ],
+        [
+          593,
+          4,
+          53083.0,
+          "popularity"
+        ],
+        [
+          480,
+          5,
+          48958.0,
+          "popularity"
+        ],
+        [
+          260,
+          6,
+          45324.0,
+          "popularity"
+        ],
+        [
+          110,
+          7,
+          45241.0,
+          "popularity"
+        ],
+        [
+          2571,
+          8,
+          42284.0,
+          "popularity"
+        ],
+        [
+          589,
+          9,
+          42252.0,
+          "popularity"
+        ],
+        [
+          457,
+          10,
+          42136.0,
+          "popularity"
+        ]
+      ]
+    }
+  },
+  "examples": [
+    {
+      "title": "Пользователь с самой короткой историей",
+      "userId": 36,
+      "train_n": 14,
+      "history": [
+        [
+          2353,
+          4.0
+        ],
+        [
+          1408,
+          3.5
+        ],
+        [
+          145,
+          3.5
+        ],
+        [
+          1358,
+          3.5
+        ],
+        [
+          196,
+          3.0
+        ]
+      ],
+      "top10": [
+        [
+          77736,
+          1,
+          3.649183988571167,
+          "als"
+        ],
+        [
+          3578,
+          2,
+          3.528989553451538,
+          "als"
+        ],
+        [
+          26647,
+          3,
+          3.3713228702545166,
+          "als"
+        ],
+        [
+          3916,
+          4,
+          3.3600168228149414,
+          "als"
+        ],
+        [
+          96631,
+          5,
+          3.358999490737915,
+          "als"
+        ],
+        [
+          54286,
+          6,
+          3.3507659435272217,
+          "als"
+        ],
+        [
+          318,
+          7,
+          3.350428581237793,
+          "als"
+        ],
+        [
+          733,
+          8,
+          3.3472530841827393,
+          "als"
+        ],
+        [
+          86237,
+          9,
+          3.3341012001037598,
+          "als"
+        ],
+        [
+          457,
+          10,
+          3.3302433490753174,
+          "als"
+        ]
+      ]
+    },
+    {
+      "title": "Пользователь с самой длинной историей",
+      "userId": 118205,
+      "train_n": 6477,
+      "history": [
+        [
+          5952,
+          5.0
+        ],
+        [
+          1172,
+          5.0
+        ],
+        [
+          4995,
+          5.0
+        ],
+        [
+          2762,
+          5.0
+        ],
+        [
+          899,
+          5.0
+        ]
+      ],
+      "top10": [
+        [
+          77736,
+          1,
+          4.650777816772461,
+          "als"
+        ],
+        [
+          117909,
+          2,
+          4.596506118774414,
+          "als"
+        ],
+        [
+          86237,
+          3,
+          4.531811237335205,
+          "als"
+        ],
+        [
+          96631,
+          4,
+          4.484114646911621,
+          "als"
+        ],
+        [
+          90821,
+          5,
+          4.483892440795898,
+          "als"
+        ],
+        [
+          98795,
+          6,
+          4.466439247131348,
+          "als"
+        ],
+        [
+          101850,
+          7,
+          4.463780403137207,
+          "als"
+        ],
+        [
+          25767,
+          8,
+          4.434695243835449,
+          "als"
+        ],
+        [
+          70186,
+          9,
+          4.431136608123779,
+          "als"
+        ],
+        [
+          80195,
+          10,
+          4.426846027374268,
+          "als"
+        ]
+      ]
+    },
+    {
+      "title": "Неизвестный пользователь (резервная стратегия)",
+      "userId": -1,
+      "train_n": 0,
+      "history": [],
+      "top10": [
+        [
+          296,
+          1,
+          57310.0,
+          "popularity"
+        ],
+        [
+          356,
+          2,
+          54646.0,
+          "popularity"
+        ],
+        [
+          318,
+          3,
+          53402.0,
+          "popularity"
+        ],
+        [
+          593,
+          4,
+          53083.0,
+          "popularity"
+        ],
+        [
+          480,
+          5,
+          48958.0,
+          "popularity"
+        ],
+        [
+          260,
+          6,
+          45324.0,
+          "popularity"
+        ],
+        [
+          110,
+          7,
+          45241.0,
+          "popularity"
+        ],
+        [
+          2571,
+          8,
+          42284.0,
+          "popularity"
+        ],
+        [
+          589,
+          9,
+          42252.0,
+          "popularity"
+        ],
+        [
+          457,
+          10,
+          42136.0,
+          "popularity"
+        ]
+      ]
+    }
+  ],
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu_count": 18,
+    "numpy": "2.5.5",
+    "pyspark": "4.3.0",
+    "mem_total_kb": 10182324,
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "spark_conf": {
+      "spark.app.id": "local-1797613770839",
+      "spark.app.name": "hw7_bd",
+      "spark.app.startTime": "1797613769607",
+      "spark.app.submitTime": "1797613769400",
+      "spark.driver.extraJavaOptions": "-Djava.net.preferIPv6Addresses=false -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Dio.netty.tryReflectionSetAccessible=true -Dio.netty.allocator.type=pooled -Dio.netty.handler.ssl.defaultEndpointVerificationAlgorithm=NONE --sun-misc-unsafe-memory-access=allow --enable-native-access=ALL-UNNAMED",
+      "spark.driver.host": "10.255.255.254",
+      "spark.driver.memory": "7g",
+      "spark.driver.port": "36441",
+      "spark.executor.extraJavaOptions": "-Djava.net.preferIPv6Addresses=false -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Dio.netty.tryReflectionSetAccessible=true -Dio.netty.allocator.type=pooled -Dio.netty.handler.ssl.defaultEndpointVerificationAlgorithm=NONE --sun-misc-unsafe-memory-access=allow --enable-native-access=ALL-UNNAMED",
+      "spark.executor.id": "driver",
+      "spark.master": "local[8]",
+      "spark.serializer.objectStreamReset": "100",
+      "spark.sql.adaptive.enabled": "false",
+      "spark.sql.artifact.isolation.enabled": "false",
+      "spark.sql.session.timeZone": "UTC",
+      "spark.sql.shuffle.partitions": "64",
+      "spark.sql.warehouse.dir": "file:/home/vahrmeeva/projects/hw7_bd/spark-warehouse",
+      "spark.submit.deployMode": "client",
+      "spark.submit.pyFiles": "",
+      "spark.ui.retainedJobs": "5000",
+      "spark.ui.retainedStages": "5000",
+      "spark.ui.showConsoleProgress": "true"
+    }
+  }
+}
