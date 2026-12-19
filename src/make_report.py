@@ -20,6 +20,10 @@ def jload(name):
 def fmt(v):
     if v is None or v == "":
         return ""
+    if isinstance(v, (list, tuple)):
+        return ", ".join(fmt(x) for x in v)
+    if isinstance(v, dict):
+        return "; ".join(f"{k}: {fmt(x)}" for k, x in v.items())
     if isinstance(v, bool):
         return "да" if v else "нет"
     if isinstance(v, str):
